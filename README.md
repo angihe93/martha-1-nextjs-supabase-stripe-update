@@ -22,6 +22,7 @@
 - 🔐 **Authentication** — Supabase auth with magic links and social providers
 - 💳 **Billing-Ready** — UI and infrastructure prepared for billing integration (Stripe, Paddle, etc.)
 - 🔓 **Entitlements** — Placeholder entitlement system ready for billing provider integration
+- 👥 **Organization-based billing** - Users are automatically associated with an organization on sign up by their email domain. A new organization will be created when a new domain is signed up. All users in the same organization can purchase subscription and access protected content.
 - ⚙️ **Full-stack ready** — App Router, Middleware, Client, and Server usage supported
 - 🎨 **UI** — Built with [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com)
 
@@ -75,7 +76,7 @@ When you integrate billing, add your billing provider's API keys here.
 
 ### 4. Set up database
 
-Copy the entire content of `nextjs-supabase-stripe-update/supabase/migrations/001_create_organizations.sql` and run in supabase SQL editor to set up tables needed for organization-based billing. Then do the same for `nextjs-supabase-stripe-update/supabase/migrations/002_fix_rls_recursion.sql`.
+Copy the entire content of `nextjs-supabase-stripe-update/supabase/migrations/001_create_organizations.sql` and run in supabase SQL editor. Then do the same for `nextjs-supabase-stripe-update/supabase/migrations/002_fix_rls_recursion.sql`. This will set up tables needed for organization-based billing.
 
 ### 5. Run the dev server
 
