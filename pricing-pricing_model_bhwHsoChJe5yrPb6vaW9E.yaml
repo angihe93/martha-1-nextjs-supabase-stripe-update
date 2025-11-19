@@ -1,0 +1,92 @@
+isDefault: true
+name: "Default (testmode)"
+features:
+  - type: "toggle"
+    slug: "cat_image_generation"
+    name: "cat image generation"
+    description: ""
+    active: true
+products:
+  - product:
+      name: "Free Plan"
+      description: "Default plan"
+      active: true
+      default: true
+      slug: "free"
+    prices:
+      - intervalUnit: null
+        name: "Free Plan"
+        intervalCount: null
+        type: "single_payment"
+        trialPeriodDays: null
+        isDefault: true
+        unitPrice: 0
+        usageEventsPerUnit: null
+        active: true
+        slug: "free"
+        usageMeterId: null
+    features: []
+  - product:
+      name: "premium monthly"
+      description: ""
+      imageURL: ""
+      active: true
+      default: false
+      slug: "premium_monthly"
+    prices:
+      - intervalUnit: "month"
+        name: "Default Price"
+        intervalCount: 1
+        type: "subscription"
+        trialPeriodDays: 0
+        isDefault: true
+        unitPrice: 2000
+        usageEventsPerUnit: null
+        active: true
+        slug: "premium_monthly"
+        usageMeterId: null
+    features:
+      - "cat_image_generation"
+  - product:
+      name: "premium yearly"
+      description: ""
+      imageURL: ""
+      active: true
+      default: false
+      slug: "premium_yearly"
+    prices:
+      - intervalUnit: "year"
+        name: "Default Price"
+        intervalCount: 1
+        type: "subscription"
+        trialPeriodDays: 0
+        isDefault: true
+        unitPrice: 20000
+        usageEventsPerUnit: null
+        active: true
+        slug: "premium_yearly"
+        usageMeterId: null
+    features:
+      - "cat_image_generation"
+  - product:
+      name: "premium one time"
+      description: ""
+      imageURL: ""
+      active: true
+      default: false
+      slug: "premium_one_time"
+    prices:
+      - intervalUnit: null
+        name: "Default Price"
+        intervalCount: null
+        type: "single_payment"
+        trialPeriodDays: null
+        isDefault: true
+        unitPrice: 100000
+        usageEventsPerUnit: null
+        active: true
+        slug: "premium_one_time"
+        usageMeterId: null
+    features:
+      - "cat_image_generation"
+usageMeters: []
