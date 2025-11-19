@@ -1,20 +1,8 @@
-import { createUpdateClient } from "@/utils/update/server";
-import PricingContent from "@/components/pricing-content";
+import { Card } from "@/components/ui/card";
 
 export default async function PricingPage() {
-  const client = await createUpdateClient();
-  const { data, error } = await client.billing.getProducts();
-  const { data: subscriptionData } = await client.billing.getSubscriptions();
-
-  if (error) {
-    return <div>There was an error loading products. Please try again.</div>;
-  }
-
-  const currentProductId =
-    subscriptionData.subscriptions == null ||
-    subscriptionData.subscriptions.length === 0
-      ? null
-      : subscriptionData.subscriptions[0].product.id;
+  // TODO: Integrate with billing provider to fetch products
+  // Example: const products = await fetchStripeProducts();
 
   return (
     <>
@@ -25,10 +13,19 @@ export default async function PricingPage() {
         </p>
       </div>
 
-      <PricingContent
-        products={data.products}
-        currentProductId={currentProductId}
-      />
+      <Card className="mt-8 p-8 text-center">
+        <div className="space-y-4">
+          <div className="text-6xl">💳</div>
+          <h2 className="text-xl font-semibold">Billing Integration Pending</h2>
+          <p className="text-muted-foreground">
+            Pricing plans will appear here once billing is configured.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Integrate with your billing provider (Stripe, Paddle, etc.) to
+            display pricing options.
+          </p>
+        </div>
+      </Card>
     </>
   );
 }

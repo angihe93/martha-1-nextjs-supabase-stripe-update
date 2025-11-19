@@ -1,15 +1,14 @@
-import { createUpdateClient } from "@/utils/update/server";
+import { checkEntitlement } from "@/utils/entitlements";
 
 export async function POST() {
-  const client = await createUpdateClient();
-  const { data, error } = await client.entitlements.check("premium");
+  const { hasAccess, error } = await checkEntitlement("premium");
 
-  if (error || !data.hasAccess) {
-    return new Response("Error fetching subscriptions", { status: 500 });
+  if (error || !hasAccess) {
+    return new Response("Error checking entitlements", { status: 500 });
   }
 
-  if (!data.hasAccess) {
-    return new Response("Subscription not active", { status: 403 });
+  if (!hasAccess) {
+    return new Response("Access not granted", { status: 403 });
   }
 
   const response = await fetch("https://api.thecatapi.com/v1/images/search");

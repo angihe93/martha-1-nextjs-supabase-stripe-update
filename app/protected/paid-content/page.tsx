@@ -1,11 +1,10 @@
-import { createUpdateClient } from "@/utils/update/server";
+import { checkEntitlement } from "@/utils/entitlements";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import PaidContentCard from "@/components/paid-content-card";
 
 export default async function PaidContent() {
-  const client = await createUpdateClient();
-  const { data, error } = await client.entitlements.check("premium");
+  const { hasAccess, error } = await checkEntitlement("premium");
 
   if (error) {
     return (
@@ -20,7 +19,7 @@ export default async function PaidContent() {
     );
   }
 
-  if (!data.hasAccess) {
+  if (!hasAccess) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <Card className="p-6">

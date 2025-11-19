@@ -1,16 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { ProductWithPrices } from "@updatedev/js";
 import { Button } from "@/components/ui/button";
 import PricingCard from "@/components/pricing-card";
 import { cn } from "@/utils/styles";
+
+// TODO: Define product type based on your billing provider
+interface Product {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  currency: string;
+}
 
 export default function PricingContent({
   products,
   currentProductId,
 }: {
-  products: ProductWithPrices[];
+  products: Product[];
   currentProductId: string | null;
 }) {
   const [interval, setInterval] = useState<"month" | "year" | "one-time">(
@@ -52,16 +60,22 @@ export default function PricingContent({
         </Button>
       </div>
       <div className="grid md:grid-cols-2 gap-6 mt-8">
-        {products.map(product => (
-          <PricingCard
-            key={product.id}
-            product={product}
-            interval={interval}
-            isCurrentPlan={
-              currentProductId != null && product.id === currentProductId
-            }
-          />
-        ))}
+        {products.length > 0 ? (
+          products.map(product => (
+            <PricingCard
+              key={product.id}
+              product={product}
+              interval={interval}
+              isCurrentPlan={
+                currentProductId != null && product.id === currentProductId
+              }
+            />
+          ))
+        ) : (
+          <div className="col-span-2 text-center text-muted-foreground py-8">
+            No products available. Configure your billing integration to display pricing plans.
+          </div>
+        )}
       </div>
     </>
   );

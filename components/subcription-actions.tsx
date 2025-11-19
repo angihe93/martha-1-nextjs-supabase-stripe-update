@@ -1,37 +1,29 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { createUpdateClient } from "@/utils/update/client";
-import { Subscription } from "@updatedev/js";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+
+// TODO: Define subscription type based on your billing provider
+interface Subscription {
+  id: string;
+  cancel_at_period_end: boolean;
+  status: string;
+}
+
 export default function SubscriptionActions({
   subscription,
 }: {
   subscription: Subscription;
 }) {
-  const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
-
   async function handleCancelSubscription(id: string) {
-    setIsLoading(true);
-    const client = createUpdateClient();
-    await client.billing.updateSubscription(id, {
-      cancel_at_period_end: true,
-    });
-    setIsLoading(false);
-    router.refresh();
+    // TODO: Integrate with billing provider to cancel subscription
+    // Example: await cancelStripeSubscription(id);
+    console.log("Cancel subscription integration pending", id);
   }
 
   async function handleReactivateSubscription(id: string) {
-    setIsLoading(true);
-    const client = createUpdateClient();
-    await client.billing.updateSubscription(id, {
-      cancel_at_period_end: false,
-    });
-    setIsLoading(false);
-    router.refresh();
+    // TODO: Integrate with billing provider to reactivate subscription
+    // Example: await reactivateStripeSubscription(id);
+    console.log("Reactivate subscription integration pending", id);
   }
 
   return (
@@ -39,22 +31,22 @@ export default function SubscriptionActions({
       {!subscription.cancel_at_period_end && (
         <Button
           onClick={() => handleCancelSubscription(subscription.id)}
-          disabled={isLoading}
+          disabled={true}
           variant="destructive"
           className="w-full"
+          title="Billing integration pending"
         >
-          <Spinner variant="primary" isLoading={isLoading} />
-          {isLoading ? "Cancelling..." : "Cancel Subscription"}
+          Cancel Subscription
         </Button>
       )}
       {subscription.cancel_at_period_end && (
         <Button
           onClick={() => handleReactivateSubscription(subscription.id)}
-          disabled={isLoading}
+          disabled={true}
           className="w-full"
+          title="Billing integration pending"
         >
-          <Spinner variant="primary" isLoading={isLoading} />
-          {isLoading ? "Reactivating..." : "Reactivate Subscription"}
+          Reactivate Subscription
         </Button>
       )}
     </>

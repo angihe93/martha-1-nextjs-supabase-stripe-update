@@ -1,10 +1,10 @@
 <a href="https://nextjs-supabase-stripe-update.vercel.app">
-  <img alt="Update – Vercel Next.js Template" src="https://images.update.dev/nextjs-supabase-stripe-update-template-thumbnail.png">
-  <h1 align="center">Update + Next.js Template</h1>
+  <img alt="Next.js SaaS Template" src="https://images.update.dev/nextjs-supabase-stripe-update-template-thumbnail.png">
+  <h1 align="center">Next.js SaaS Starter Template</h1>
 </a>
 
 <p align="center">
-  A full-featured SaaS starter with auth, billing, and entitlements—powered by <a href="https://update.dev">Update</a> and <a href="https://nextjs.org/">Next.js</a>.
+  A full-featured SaaS starter with auth and billing-ready infrastructure—powered by <a href="https://supabase.com">Supabase</a> and <a href="https://nextjs.org/">Next.js</a>.
 </p>
 
 <p align="center">
@@ -19,25 +19,19 @@
 
 ## ⚡ Features
 
-- 💳 **Subscriptions** — Stripe billing with checkout, portals, trials, and failed payment recovery
-- 🔐 **Authentication** — Supabase auth with Update-powered extensions (e.g., magic links, redirects)
-- 🔓 **Entitlements** — Easy access control by plan, org, or user role
+- 🔐 **Authentication** — Supabase auth with magic links and social providers
+- 💳 **Billing-Ready** — UI and infrastructure prepared for billing integration (Stripe, Paddle, etc.)
+- 🔓 **Entitlements** — Placeholder entitlement system ready for billing provider integration
 - ⚙️ **Full-stack ready** — App Router, Middleware, Client, and Server usage supported
 - 🎨 **UI** — Built with [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com)
 
 ---
 
-## 🔗 Demo
-
-Live demo: [nextjs-supabase-stripe-update.vercel.app](https://nextjs-supabase-stripe-update.vercel.app/)
-
----
-
 ## 🚀 Deploy to Vercel
 
-Click the button below to instantly deploy the template and set up Update and Supabase:
+Deploy your own instance with one click:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fupdatedotdev%2Fnextjs-supabase-stripe-update&project-name=update-nextjs-template&repository-name=update-nextjs-template&demo-title=Update%20SaaS%20Starter&demo-description=A%20Next.js%20starter%20with%20Update%20for%20auth%2C%20billing%2C%20and%20orgs&demo-url=https%3A%2F%2Fvercel-update-template.vercel.app&external-id=https%3A%2F%2Fupdate.dev)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fupdatedotdev%2Fnextjs-supabase-stripe-update&project-name=nextjs-saas-starter&repository-name=nextjs-saas-starter&demo-title=Next.js%20SaaS%20Starter&demo-description=A%20Next.js%20starter%20with%20Supabase%20auth%20and%20billing-ready%20infrastructure)
 
 ---
 
@@ -46,7 +40,8 @@ Click the button below to instantly deploy the template and set up Update and Su
 ### 1. Clone the project
 
 ```bash
-git clone https://github.com/updatedotdev/nextjs-supabase-stripe-update.git cd nextjs-supabase-stripe-update
+git clone https://github.com/yourusername/nextjs-saas-starter.git
+cd nextjs-saas-starter
 ```
 
 ### 2. Install dependencies
@@ -69,16 +64,14 @@ Create a `.env.local` file based on the provided example:
 cp .env.example .env.local
 ```
 
-Fill in values from:
-
-- [Update dashboard](https://update.dev)
-- [Supabase project settings](https://app.supabase.com/project/_/settings/api)
+Fill in values from [Supabase project settings](https://app.supabase.com/project/_/settings/api):
 
 ```bash
-NEXT_PUBLIC_UPDATE_PUBLIC_KEY=...
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 ```
+
+When you integrate billing, add your billing provider's API keys here.
 
 ### 4. Run the dev server
 
@@ -92,34 +85,53 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 
 ## 📦 What's Included
 
-- 🔌 **Update Client Setup**:
-  - `utils/update/client.ts` — for browser-side usage
-  - `utils/update/server.ts` — for server-side usage
-- 🧠 **Entitlements Checks**:
-  - Example usage of `client.entitlements.check()` to conditionally render UI
-- 💳 **Billing Integration**:
-  - Stripe Checkout & Customer Portal
-  - Cancel/reactivate subscriptions
-  - Usage-based plans (coming soon)
+- 🔐 **Authentication**:
+  - Supabase auth with sign-in/sign-up pages
+  - Protected routes with middleware
+  - Session management
+- 🧠 **Entitlement System**:
+  - Placeholder entitlement service (`utils/entitlements.ts`)
+  - Ready for billing provider integration
+  - Feature gating examples in protected routes
+- 💳 **Billing-Ready UI**:
+  - Pricing page with empty states
+  - Subscription management page
+  - Ready to integrate with Stripe, Paddle, or any billing provider
 
 ---
 
 ## 🧩 Tech Stack
 
-- [Next.js](https://nextjs.org)
-- [Update](https://update.dev)
-- [Supabase](https://supabase.com)
-- [Stripe](https://stripe.com)
-- [Tailwind CSS](https://tailwindcss.com)
-- [shadcn/ui](https://ui.shadcn.com)
+- [Next.js](https://nextjs.org) - React framework with App Router
+- [Supabase](https://supabase.com) - Authentication and database
+- [Tailwind CSS](https://tailwindcss.com) - Styling
+- [shadcn/ui](https://ui.shadcn.com) - UI components
+
+### Ready to Integrate
+
+- [Stripe](https://stripe.com) - Payments and subscriptions
+- [Paddle](https://paddle.com) - Alternative billing solution
+- Or any other billing provider of your choice
 
 ---
 
 ## 🤝 Support
 
-- 📚 [Full documentation](https://update.dev/docs)
-- 💬 [Join our Discord](https://discord.gg/Guege5tXFK)
-- 🐛 Found a bug? [Open an issue](https://github.com/updatedotdev/nextjs-supabase-stripe-update/issues)
+- 📚 [Next.js Documentation](https://nextjs.org/docs)
+- 📚 [Supabase Documentation](https://supabase.com/docs)
+- 🐛 Found a bug? [Open an issue](https://github.com/yourusername/nextjs-saas-starter/issues)
+
+## 💳 Adding Billing Integration
+
+This template is ready for billing integration. To add Stripe or another provider:
+
+1. Install your billing provider's SDK (e.g., `npm install stripe`)
+2. Update `utils/entitlements.ts` to check subscription status from your provider
+3. Update the pricing page to fetch products from your provider
+4. Update the subscription page to fetch and display user subscriptions
+5. Implement checkout session creation in the pricing card component
+
+See the TODO comments in the codebase for specific integration points.
 
 ---
 
