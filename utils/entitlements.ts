@@ -1,30 +1,63 @@
+import { createSupabaseClient } from "@/utils/supabase/server";
+
 /**
  * Entitlement checking service
- * 
- * TODO: Integrate with your billing provider (Stripe, Paddle, etc.)
- * 
- * This placeholder always grants access for development.
- * Replace with real entitlement logic when billing is integrated.
- * 
- * Example integrations:
- * - Query database for user's subscription status
- * - Check Stripe subscription metadata
- * - Verify plan features through your billing API
+ *
+ * Checks if user's organization has an active subscription
+ * Integrates with organization-level billing
  */
 
-export async function checkEntitlement(
-  feature: string
-): Promise<{
+export async function checkEntitlement(feature: string): Promise<{
   hasAccess: boolean;
   error?: string;
 }> {
-  // TODO: Replace with real billing provider entitlement check
-  // For now, granting access to all features for development
-  
-  console.log(`[Entitlement Check] Feature: ${feature} - Access granted (placeholder)`);
-  
-  return {
-    hasAccess: true, // Placeholder - grants access for development
-  };
-}
+  try {
+    const supabase = await createSupabaseClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
+    if (!user) {
+      return { hasAccess: false, error: "Not authenticated" };
+    }
+
+    // Get user's single organization with subscription status
+    const { data: membership, error: memberError } = await supabase
+      .from("organization_members")
+      .select(
+        `
+        organization_id,
+        organizations (
+          subscription_status
+        )
+      `
+      )
+      .eq("user_id", user.id)
+      .single();
+
+    if (memberError) {
+      console.error("Error fetching user organization:", memberError);
+      return { hasAccess: false, error: "No organization found" };
+    }
+
+    if (!membership || !membership.organizations) {
+      return { hasAccess: false, error: "No organization" };
+    }
+
+    const org = membership.organizations as { subscription_status?: string };
+
+    // Check if organization has active subscription
+    const hasActiveSubscription =
+      org.subscription_status === "active" ||
+      org.subscription_status === "trialing";
+
+    console.log(
+      `[Entitlement Check] Feature: ${feature} - Access: ${hasActiveSubscription}`
+    );
+
+    return { hasAccess: hasActiveSubscription };
+  } catch (error) {
+    console.error("Entitlement check error:", error);
+    return { hasAccess: false, error: "Failed to check entitlements" };
+  }
+}

@@ -73,7 +73,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 
 When you integrate billing, add your billing provider's API keys here.
 
-### 4. Run the dev server
+### 4. Set up database
+
+Copy the entire content of `nextjs-supabase-stripe-update/supabase/migrations/001_create_organizations.sql` and run in supabase SQL editor to set up tables needed for organization-based billing. Then do the same for `nextjs-supabase-stripe-update/supabase/migrations/002_fix_rls_recursion.sql`.
+
+### 5. Run the dev server
 
 ```bash
 npm run dev

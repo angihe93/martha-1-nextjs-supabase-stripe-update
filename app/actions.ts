@@ -26,15 +26,15 @@ export const signUpAction = async (formData: FormData) => {
   const password = formData.get("password") as string;
   const client = await createSupabaseClient();
 
-  const url = process.env.VERCEL_URL
-    ? `${process.env.VERCEL_URL}/protected`
-    : "http://localhost:3000/protected";
+  const origin = process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
 
   const { error } = await client.auth.signUp({
     email,
     password,
     options: {
-      emailRedirectTo: url,
+      emailRedirectTo: `${origin}/auth/callback`,
     },
   });
 
@@ -42,7 +42,11 @@ export const signUpAction = async (formData: FormData) => {
     return encodedRedirect("error", "/sign-up", error.message);
   }
 
-  return redirect("/protected");
+  return encodedRedirect(
+    "success",
+    "/sign-up",
+    "Check your email to verify your account"
+  );
 };
 
 export const signOutAction = async () => {

@@ -22,7 +22,14 @@ export default async function SignIn(props: {
           Sign up
         </Link>
       </p>
-      <div className="flex flex-col gap-2 [&>input]:mb-3 mt-8">
+      
+      <div className="mt-6 mb-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+        <p className="text-sm text-blue-900">
+          💼 Sign in with your work email
+        </p>
+      </div>
+      
+      <div className="flex flex-col gap-2 [&>input]:mb-3 mt-4">
         <Label htmlFor="email">Email</Label>
         <Input name="email" placeholder="you@example.com" required />
         <div className="flex justify-between items-center">
